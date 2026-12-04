@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-id="Petapikir — Panduan &amp; Unduh Aplikasi Mind Map Android" data-en="Petapikir — Guide &amp; APK Download for the Android Mind Map App">Petapikir — Panduan &amp; Unduh Aplikasi Mind Map Android</title>
+  <meta name="description" data-id="Panduan dan unduhan Petapikir, aplikasi peta pikiran Radiant 360° yang bekerja 100% luring di Android." data-en="Guide and download for Petapikir, a Radiant 360° mind-map app that works 100% offline on Android." content="Panduan dan unduhan Petapikir, aplikasi peta pikiran Radiant 360° yang bekerja 100% luring di Android." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 108 108%27%3E%3Crect width=%27108%27 height=%27108%27 rx=%2724%27 fill=%27%23fff%27/%3E%3Cpath d=%27M32 54H76M54 32V76%27 stroke=%27%235f6368%27 stroke-width=%273%27/%3E%3Ccircle cx=%2754%27 cy=%2754%27 r=%2712%27 fill=%27%234285f4%27/%3E%3Ccircle cx=%2732%27 cy=%2754%27 r=%278%27 fill=%27%23ea4335%27/%3E%3Ccircle cx=%2754%27 cy=%2732%27 r=%278%27 fill=%27%23fbbc05%27/%3E%3Ccircle cx=%2776%27 cy=%2754%27 r=%278%27 fill=%27%2334a853%27/%3E%3Ccircle cx=%2754%27 cy=%2776%27 r=%278%27 fill=%27%234285f4%27/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4285f4;
+      --primary-dark: #4285f4;
+      --primary-light: #f1f3f4;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --bg: #ffffff;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 36px 20px 32px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+    header .lead {
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      max-width: 100%;
+    }
+    .cta:hover { background: var(--primary-light); }
+    .download-meta {
+      margin: 12px auto 0;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 520px;
+      overflow-wrap: anywhere;
+    }
+    main {
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+    li {
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+    li:last-child { margin-bottom: 0; }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8f9fa;
+      min-width: 0;
+    }
+    .legend-icon {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .legend-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .legend-body {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .legend-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 2px;
+    }
+    .legend-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .path-box {
+      background: #f1f3f4;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+      font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 12px 16px 36px;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Petapikir</h1>
+    <p class="lead" data-id="Aplikasi peta pikiran Radiant 360° yang bekerja 100% luring di Android dengan pencadangan otomatis langsung ke penyimpanan ponsel." data-en="A Radiant 360° mind-map app that works 100% offline on Android, with automatic backup straight to your phone storage.">Aplikasi peta pikiran Radiant 360° yang bekerja 100% luring di Android dengan pencadangan otomatis langsung ke penyimpanan ponsel.</p>
+    <a class="cta" href="https://github.com/chucklebytes482/Petapikir/releases/latest/download/petapikir-latest-arm64-v8a.apk" download="petapikir-latest-arm64-v8a.apk" data-id="Unduh APK Terbaru" data-en="Download Latest APK">
+      Unduh APK Terbaru
+    </a>
+    <p class="download-meta" id="release-updated">
+      <!-- RELEASE_UPDATED_META -->Versi terbaru siap diunduh<!-- /RELEASE_UPDATED_META -->
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="chips">
+        <span class="badge" data-id="100% Luring" data-en="100% Offline">100% Luring</span>
+        <span class="badge" data-id="Tanpa Akun" data-en="No Account">Tanpa Akun</span>
+        <span class="badge" data-id="Tema Ikut Sistem" data-en="System Theme">Tema Ikut Sistem</span>
+        <span class="badge" data-id="Ringan" data-en="Lightweight">Ringan</span>
+      </div>
+      <h2 data-id="Arti Ikon &amp; Navigasi" data-en="Icon Meanings &amp; Navigation">Arti Ikon &amp; Navigasi</h2>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Cadangan Perangkat" data-en="Device Backup">Cadangan Perangkat</p>
+            <p class="legend-desc" data-id="Menampilkan status cadangan terakhir dan lokasi berkas cadangan di penyimpanan ponsel." data-en="Shows the latest backup status and where the backup file is stored on your phone.">Menampilkan status cadangan terakhir dan lokasi berkas cadangan di penyimpanan ponsel.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Mode Radiant" data-en="Radiant Mode">Mode Radiant</p>
+            <p class="legend-desc" data-id="Menampilkan cabang memancar 360° dari pusat. Ketuk lagi saat aktif untuk masuk layar penuh lanskap." data-en="Shows branches radiating 360° from the center. Tap again while active to enter landscape full screen.">Menampilkan cabang memancar 360° dari pusat. Ketuk lagi saat aktif untuk masuk layar penuh lanskap.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Mode List" data-en="List Mode">Mode List</p>
+            <p class="legend-desc" data-id="Mengubah peta pikiran menjadi daftar terstruktur yang nyaman dibaca dan disunting cepat." data-en="Turns the mind map into a structured list that is easy to read and quick to edit.">Mengubah peta pikiran menjadi daftar terstruktur yang nyaman dibaca dan disunting cepat.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Paskan Layar" data-en="Fit to Screen">Paskan Layar</p>
+            <p class="legend-desc" data-id="Memusatkan ulang kanvas agar seluruh cabang peta pikiran pas terlihat di layar." data-en="Re-centers the canvas so the whole mind map fits on screen.">Memusatkan ulang kanvas agar seluruh cabang peta pikiran pas terlihat di layar.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Cari Topik" data-en="Search Topics">Cari Topik</p>
+            <p class="legend-desc" data-id="Mencari judul cabang atau tautan web di dalam peta lalu langsung menyorot hasilnya." data-en="Searches branch titles or web links in the map and highlights the results.">Mencari judul cabang atau tautan web di dalam peta lalu langsung menyorot hasilnya.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Tautan Web" data-en="Web Links">Tautan Web</p>
+            <p class="legend-desc" data-id="Ikon di sisi kanan cabang menandakan ada tautan web. Ketuk untuk membukanya di peramban." data-en="An icon on the right side of a branch means it has a web link. Tap it to open the link in your browser.">Ikon di sisi kanan cabang menandakan ada tautan web. Ketuk untuk membukanya di peramban.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Urungkan &amp; Ulangi" data-en="Undo &amp; Redo">Urungkan &amp; Ulangi</p>
+            <p class="legend-desc" data-id="Membatalkan atau mengembalikan perubahan terakhir pada struktur dan isi cabang." data-en="Reverts or restores the last change to a branch's structure or content.">Membatalkan atau mengembalikan perubahan terakhir pada struktur dan isi cabang.</p>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          </div>
+          <div class="legend-body">
+            <p class="legend-title" data-id="Hapus Cabang (2 Mode)" data-en="Delete Branch (2 Modes)">Hapus Cabang (2 Mode)</p>
+            <p class="legend-desc" data-id="Pilih hapus cabang beserta seluruh anaknya, atau hapus topik ini saja sambil menaikkan anak cabang." data-en="Choose to delete a branch with all its children, or delete only this topic and move its children up.">Pilih hapus cabang beserta seluruh anaknya, atau hapus topik ini saja sambil menaikkan anak cabang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-id="Cara Menggunakan Petapikir" data-en="How to Use Petapikir">Cara Menggunakan Petapikir</h2>
+      <ul>
+        <li data-id="<strong>Tambah &amp; Sunting Cepat:</strong> Ketuk sebuah cabang untuk menampilkan bilah aksi, atau ketuk dua kali (<em>double-tap</em>) untuk langsung menyunting judul dan tautan web." data-en="<strong>Quick Add &amp; Edit:</strong> Tap a branch to show the action bar, or double-tap it to edit its title and web link right away."><strong>Tambah &amp; Sunting Cepat:</strong> Ketuk sebuah cabang untuk menampilkan bilah aksi, atau ketuk dua kali (<em>double-tap</em>) untuk langsung menyunting judul dan tautan web.</li>
+        <li data-id="<strong>Layar Penuh Otomatis:</strong> Ketuk ikon <em>Radiant</em> saat sedang aktif untuk masuk mode layar penuh lanskap dengan kanvas otomatis mengepas layar." data-en="<strong>Automatic Full Screen:</strong> Tap the <em>Radiant</em> icon while it is active to enter landscape full-screen mode, where the canvas fits the screen automatically."><strong>Layar Penuh Otomatis:</strong> Ketuk ikon <em>Radiant</em> saat sedang aktif untuk masuk mode layar penuh lanskap dengan kanvas otomatis mengepas layar.</li>
+        <li data-id="<strong>Geser Urutan Cabang:</strong> Gunakan tombol geser kiri/kanan pada bilah aksi untuk mengatur urutan cabang tanpa perlu mengetik ulang." data-en="<strong>Reorder Branches:</strong> Use the move left and move right buttons on the action bar to reorder branches without retyping."><strong>Geser Urutan Cabang:</strong> Gunakan tombol geser kiri/kanan pada bilah aksi untuk mengatur urutan cabang tanpa perlu mengetik ulang.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-id="Cadangan Perangkat Otomatis" data-en="Automatic Device Backup">Cadangan Perangkat Otomatis</h2>
+      <p data-id="Setiap perubahan peta pikiran langsung disimpan ke satu berkas <code>petapikir.json</code> di penyimpanan ponsel:" data-en="Every change to a mind map is saved right away to a single <code>petapikir.json</code> file in your phone storage:">Setiap perubahan peta pikiran langsung disimpan ke satu berkas <code>petapikir.json</code> di penyimpanan ponsel:</p>
+      <div class="path-box">/storage/emulated/0/Documents/petapikir_backup_json/petapikir.json</div>
+      <ul>
+        <li data-id="<strong>Lokasi Tetap:</strong> Jalur berkas tetap dan tidak bisa dipilih ulang dari aplikasi." data-en="<strong>Fixed Location:</strong> The file path is fixed and cannot be changed from the app."><strong>Lokasi Tetap:</strong> Jalur berkas tetap dan tidak bisa dipilih ulang dari aplikasi.</li>
+        <li data-id="<strong>Gabung Otomatis:</strong> Saat aplikasi dibuka, data dari berkas dan data di perangkat digabung. Perubahan yang paling baru menang, dan penghapusan tetap tercatat." data-en="<strong>Automatic Merge:</strong> When the app opens, data from the file and data on the device are merged. The newest change wins, and deletions are still recorded."><strong>Gabung Otomatis:</strong> Saat aplikasi dibuka, data dari berkas dan data di perangkat digabung. Perubahan yang paling baru menang, dan penghapusan tetap tercatat.</li>
+        <li data-id="<strong>Kelola Bebas di File Manager:</strong> Berkas <code>petapikir.json</code> dapat dilihat, disalin, atau dipindahkan langsung dari aplikasi File Manager ponsel." data-en="<strong>Manage Freely in File Manager:</strong> The <code>petapikir.json</code> file can be viewed, copied, or moved directly from your phone's File Manager app."><strong>Kelola Bebas di File Manager:</strong> Berkas <code>petapikir.json</code> dapat dilihat, disalin, atau dipindahkan langsung dari aplikasi File Manager ponsel.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-id="Bantuan &amp; Privasi" data-en="Help &amp; Privacy">Bantuan &amp; Privasi</h2>
+      <p data-id="Seluruh data tersimpan penuh di perangkat Anda tanpa pengumpulan data daring. Baca <a href=&quot;./privacy.html&quot;>Kebijakan Privasi</a> dan <a href=&quot;./terms.html&quot;>Ketentuan Layanan</a>." data-en="All data is stored fully on your device, with no online data collection. Read the <a href=&quot;./privacy.html&quot;>Privacy Policy</a> and <a href=&quot;./terms.html&quot;>Terms of Service</a>.">
+        Seluruh data tersimpan penuh di perangkat Anda tanpa pengumpulan data daring.
+        Baca <a href="./privacy.html">Kebijakan Privasi</a> dan <a href="./terms.html">Ketentuan Layanan</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./index.html" data-id="Panduan" data-en="Guide">Panduan</a> ·
+    <a href="./privacy.html" data-id="Kebijakan Privasi" data-en="Privacy Policy">Kebijakan Privasi</a> ·
+    <a href="./terms.html" data-id="Ketentuan Layanan" data-en="Terms of Service">Ketentuan Layanan</a>
+  </footer>
+
+  <script>
+    (function () {
+      var en = !/^id/i.test(navigator.language || "");
+      if (en) {
+        document.documentElement.lang = "en";
+        document.querySelectorAll("[data-en]").forEach(function (el) {
+          if (el.tagName === "TITLE") el.textContent = el.dataset.en;
+          else if (el.tagName === "META") el.setAttribute("content", el.dataset.en);
+          else el.innerHTML = el.dataset.en;
+        });
+      }
+      fetch("https://api.github.com/repos/chucklebytes482/Petapikir/releases/latest")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.published_at) return;
+          var dt = new Date(d.published_at);
+          var loc = en ? "en-US" : "id-ID";
+          var tgl = dt.toLocaleDateString(loc, { day: "2-digit", month: "short", year: "numeric" });
+          var jam = dt.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: false });
+          var el = document.getElementById("release-updated");
+          if (el) {
+            el.textContent = (en ? "Updated: " : "Diperbarui: ") + (d.tag_name ? d.tag_name + " • " : "") + tgl + ", " + jam;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

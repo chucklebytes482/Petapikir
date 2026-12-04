@@ -1,0 +1,111 @@
+name: Build & Publish Android Release
+on:
+  push:
+    branches: [main, master]
+    paths: ['app/**', 'gradle/**', 'build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency:
+  group: "android-release-${{ github.ref }}"
+  cancel-in-progress: false
+env:
+  APP_SLUG: "petapikir"
+  APP_DISPLAY_NAME: "PetaPikir"
+
+jobs:
+  quality:
+    uses: ./.github/workflows/quality-gate.yml
+
+  build-release:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute Version
+        run: |
+          set -euo pipefail
+          BC=$(grep -E 'baseVersionCode\s*=' app/build.gradle.kts | head -n1 | sed -E 's/[^0-9]*([0-9]+).*/\1/'); BC="${BC:-1}"
+          BN=$(grep -E 'baseVersionName\s*=' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/'); BN="${BN:-1.0}"
+          ESC=$(printf '%s' "$BN" | sed 's/\./\\./g')
+          MAX=$(git ls-remote --tags origin "refs/tags/v${BN}.*" 2>/dev/null | sed -nE "s|.*refs/tags/v${ESC}\.([0-9]+)$|\1|p" | sort -n | tail -n1 || true)
+          N=$(( ${GITHUB_RUN_NUMBER:-1} > ${MAX:-0} ? ${GITHUB_RUN_NUMBER:-1} : ${MAX:-0} + 1 ))
+          { echo "CI_VERSION_CODE=$((BC+N))"; echo "CI_VERSION_NAME=${BN}.${N}"; echo "VERSION_TAG=v${BN}.${N}"; } >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - name: Set up Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SM=$(find "$SDK/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n1)
+          (yes || true) | "$SM" --licenses >/dev/null
+          "$SM" "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+          { echo "ANDROID_HOME=$SDK"; echo "ANDROID_SDK_ROOT=$SDK"; } >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare Keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail; umask 077
+          [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ] && tr -d '[:space:]' < debug.keystore.base64 | base64 -d > debug.keystore
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/upload.jks"
+            SP=$(printf '%s' "$STORE_PASSWORD" | tr -d '\r\n' | xargs)
+            KP=$(printf '%s' "${KEY_PASSWORD:-$SP}" | tr -d '\r\n' | xargs)
+            keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$SP" >/dev/null
+          else
+            echo "::error::RELEASE_KEYSTORE_BASE64 kosong. Rilis dihentikan; tidak ada keystore sementara." >&2
+            exit 1
+          fi
+          { echo "KEYSTORE_PATH=$RUNNER_TEMP/upload.jks"; echo "STORE_PASSWORD=$SP"; echo "KEY_PASSWORD=$KP"; } >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented/16-robolectric-13921718-i7
+          key: robolectric-sdk-16-13921718-i7
+      - name: Pre-fetch Robolectric JAR
+        run: |
+          set -euo pipefail
+          D="$HOME/.m2/repository/org/robolectric/android-all-instrumented/16-robolectric-13921718-i7"; J="$D/android-all-instrumented-16-robolectric-13921718-i7.jar"
+          [ -s "$J" ] && exit 0; mkdir -p "$D"
+          P="org/robolectric/android-all-instrumented/16-robolectric-13921718-i7/android-all-instrumented-16-robolectric-13921718-i7.jar"
+          curl -fLsS --retry 5 --retry-delay 5 --retry-all-errors -o "$J.tmp" "https://maven-central.storage-download.googleapis.com/maven2/$P" \
+            || curl -fLsS --retry 5 --retry-delay 5 --retry-all-errors -o "$J.tmp" "https://repo.maven.apache.org/maven2/$P"
+          mv "$J.tmp" "$J"
+      - run: gradle :app:testDebugUnitTest --no-daemon --no-build-cache --stacktrace
+      - run: gradle :app:assembleRelease --no-daemon --no-build-cache --stacktrace
+      - name: Ambil sertifikat rilis sebelumnya
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          EXP=""
+          PREV=$(gh release list --limit 1 --exclude-drafts --json tagName -q '.[0].tagName' || true)
+          if [ -n "$PREV" ]; then
+            gh release download "$PREV" -p CERT_FINGERPRINT.txt -O prev-cert.txt --clobber
+            EXP=$(sed -nE 's/.*SHA-256 digest: ([0-9a-fA-F]{64}).*/\1/p' prev-cert.txt | head -n1 | tr 'A-F' 'a-f')
+          fi
+          echo "EXPECTED_CERT_SHA256=$EXP" >> "$GITHUB_ENV"
+          echo "Sertifikat rilis sebelumnya: ${EXP:-(tidak ada)}"
+
+      - name: Gerbang kualitas APK (ukuran, ABI, R8, sertifikat)
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_release_apk.py app/build/outputs/apk/release/app-release.apk \
+            --gradle app/build.gradle.kts \
+            --expected-cert-sha256 "$EXPECTED_CERT_SHA256" \
+            --report quality-report.md
+          cat quality-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Package & Verify APK
+        run: |
+          set -euo pipefail; mkdir -p dist
+          V="${APP_SLUG}-${VERSION_TAG}-arm64-v8a-release.apk"; L="${APP_SLUG}-latest-arm64-v8a.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/$V"; cp "dist/$V" "dist/$L"
+          $(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1) verify --print-certs "dist/$V" > dist/CERT_FINGERPRINT.txt
+          (cd dist && sha256sum "$V" "$L") > dist/CHECKSUMS.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ env.APP_SLUG }}-release-apk", path: "dist/*", retention-days: 7 }
+      - uses: softprops/action-gh-release@v2
+        with: { tag_name: "${{ env.VERSION_TAG }}", name: "${{ env.APP_DISPLAY_NAME }} ${{ env.VERSION_TAG }}", files: "dist/*.apk\ndist/CHECKSUMS.txt\ndist/CERT_FINGERPRINT.txt", generate_release_notes: true }
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/upload.jks"
