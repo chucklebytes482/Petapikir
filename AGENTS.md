@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Pengembangan repo ini mengikuti standar di https://github.com/chucklebytes482/plan/tree/main/stddev
+Pengembangan repo ini mengikuti standar di `plan/stddev/`
 
 Baca sebelum bekerja: `00-kerja.md`, `02-proyek.md`, `03-ui.md`, `04-data.md`, `05-distribusi.md`, `06-otomatisasi.md`.
 
@@ -8,8 +8,8 @@ Baca sebelum bekerja: `00-kerja.md`, `02-proyek.md`, `03-ui.md`, `04-data.md`, `
 
 - Ukuran APK rilis di bawah 10 MB (10.485.760 byte). Konfigurasi wajib: `isMinifyEnabled = true` (R8), `isShrinkResources = true`, `abiFilters`/`ndk.abiFilters` hanya `arm64-v8a`.
 - Target perangkat uji acuan: Xiaomi 14 Pro 5G (arm64).
-- Keystore rilis yang sudah dipakai aplikasi ini TIDAK boleh dibuat ulang atau diganti. Pakai secret repo yang ada (`KEY_ALIAS`, `KEY_PASSWORD`, `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`). Jika secret kosong atau tidak valid, rilis gagal; tidak ada fallback keystore.
-- Jangan mengubah `applicationId`.
+- Keystore rilis diganti atas keputusan pemilik: keystore baru (alias `upload`) untuk `runee.fun.runeesync`, disimpan sebagai secret repo (`KEY_ALIAS`, `KEY_PASSWORD`, `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`). Jika secret kosong atau tidak valid, rilis gagal; tidak ada fallback keystore. Keystore lama tidak dipakai lagi.
+- `applicationId` dan namespace diganti atas keputusan pemilik menjadi `runee.fun.runeesync` (sebelumnya `com.lotura.lotura`). Pengguna lama harus memasang ulang aplikasi.
 - Jangan mengedit manual `CHECKSUMS.txt` dan `CERT_FINGERPRINT.txt` pada rilis yang sudah terbit.
 
 ## Gate sebelum build APK
@@ -33,8 +33,3 @@ Jangan melemahkan gate untuk meloloskan build. Jika gate gagal, perbaiki penyeba
 - Commit langsung ke `main`, pesan Indonesia singkat diawali kata kerja.
 - Commit yang tidak dimaksudkan untuk rilis memakai `[skip ci]` di pesan.
 - Jangan memicu rilis (`workflow_dispatch` pada `release.yml` atau push tanpa `[skip ci]`) tanpa persetujuan eksplisit untuk versi tersebut.
-
-## Perbedaan dari standar
-
-- `applicationId` tidak boleh diubah. Namespace kode sumber mengikuti standar: `runee.fun.petapikir`.
-- Teks contoh peta (`Tata Surya`, nama planet dan bulan di `model/MindMapModels.kt`) adalah data contoh, bukan teks antarmuka, sehingga tidak diterjemahkan. `cek_teks` tetap melaporkannya sebagai temuan informasional.
